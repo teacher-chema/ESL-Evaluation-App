@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytic Rubric: Oral Group Project (CEFR Level A2)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: clamp(14px, 0.95vw, 17px);
+        }
+
+        /* Smart TV & Large Classroom Display Mode */
+        body.tv-mode {
+            font-size: clamp(18px, 1.35vw, 24px);
+        }
+        body.tv-mode .tv-hide {
+            display: none !important;
+        }
+        body.tv-mode .max-w-7xl {
+            max-width: 96vw !important;
+        }
+
+        /* Custom sleek scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Smooth card micro-interactions */
+        .criterion-card {
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, border-color 0.16s ease;
+        }
+        .criterion-card:hover {
+            transform: translateY(-2px);
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white !important; font-size: 11pt !important; }
+            .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl { box-shadow: none !important; }
+            .border { border-color: #cbd5e1 !important; }
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900 bg-gradient-to-br from-slate-50 via-indigo-50/30 to-slate-100">
+
+    <!-- TOP GLOBAL HEADER (Vibrant EdTech Indigo-Violet Gradient + Glassmorphism) -->
+    <header class="bg-gradient-to-r from-indigo-950 via-indigo-900 to-violet-900 text-white border-b border-indigo-800/80 no-print sticky top-0 z-30 shadow-lg">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand & Title -->
+            <div class="flex items-center space-x-3">
+                <div class="p-2.5 bg-white/10 backdrop-blur-md text-amber-300 rounded-2xl border border-white/20 shadow-inner">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 id="app-heading-title" class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">Analytic Rubric: Oral Group Project</h1>
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-400/20 text-emerald-200 border border-emerald-400/30">CEFR A2</span>
+                    </div>
+                    <p id="app-heading-subtitle" class="text-[11px] sm:text-xs text-indigo-200 font-medium line-clamp-1">Target Grammar: Frequency Adverbs (always, usually, often, sometimes, rarely, never) & Present Simple</p>
+                </div>
+            </div>
+
+            <!-- Global Action Bar -->
+            <div class="flex items-center flex-wrap gap-2 text-xs">
+                <!-- Class & Date Input -->
+                <div class="flex items-center space-x-2 bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/15 tv-hide">
+                    <span class="text-indigo-200 font-medium">Grupo:</span>
+                    <input type="text" id="global-class-name" value="2°B Secondary – Morning" onchange="updateGlobalMetadata()" class="bg-transparent text-white font-bold outline-none w-28 sm:w-36 placeholder-indigo-300 focus:ring-1 focus:ring-amber-300 rounded px-1">
+                    <span class="text-white/25">|</span>
+                    <input type="date" id="global-eval-date" onchange="updateGlobalMetadata()" class="bg-transparent text-white font-semibold outline-none text-xs focus:ring-1 focus:ring-amber-300 rounded px-1">
+                </div>
+
+                <!-- Smart TV / Projector Mode Toggle -->
+                <button id="tv-mode-btn" onclick="toggleTVMode()" title="Activar Modo Pantalla / Smart TV para proyectar resultados en clase" class="px-3 py-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-xl transition-all flex items-center space-x-1.5 font-semibold shadow-sm">
+                    <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    <span id="tv-mode-label" class="hidden md:inline">Modo TV</span>
+                </button>
+
+                <!-- Customizer / Settings -->
+                <button onclick="openCustomizeModal()" title="Personalizar Rúbrica o Criterios" class="px-3 py-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-xl transition-all flex items-center space-x-1.5 font-semibold tv-hide">
+                    <svg class="w-4 h-4 text-indigo-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <span class="hidden sm:inline">Adaptar</span>
+                </button>
+
+                <!-- Universal Export / Open in New Window Hub Button -->
+                <button onclick="openExportHubModal()" class="px-3.5 py-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-bold rounded-xl transition-all flex items-center space-x-1.5 shadow-md shadow-emerald-950/30">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    <span>Exportar / Nueva Ventana</span>
+                </button>
+
+                <!-- Reset Data -->
+                <button onclick="requestResetAll()" title="Reiniciar todos los datos" class="p-2 bg-rose-500/20 hover:bg-rose-500/40 text-rose-200 border border-rose-400/30 rounded-xl transition-colors tv-hide">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- PRINT HEADER (ONLY VISIBLE WHEN PRINTING) -->
+    <div class="hidden print-only p-4 border-b border-slate-300 mb-4">
+        <div class="flex justify-between items-start">
+            <div>
+                <h1 id="print-title" class="text-xl font-bold text-slate-900">Analytic Rubric: Oral Group Project (CEFR Level A2)</h1>
+                <p id="print-subtitle" class="text-xs text-slate-600">Target Grammar: Frequency Adverbs (always, usually, often, sometimes, rarely, never) & Present Simple</p>
+                <p class="text-xs text-slate-500 mt-1">Scoring: Part I Individual (12 pts) + Part II Shared Team (8 pts) = 20 pts Total | Scale 0-10</p>
+            </div>
+            <div class="text-right text-xs">
+                <p><span class="font-bold">Grupo:</span> <span id="print-group-name"></span></p>
+                <p><span class="font-bold">Fecha:</span> <span id="print-date"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 flex flex-col lg:flex-row gap-5">
+
+        <!-- LEFT SIDEBAR: TEAM MANAGEMENT & TIMER -->
+        <aside class="w-full lg:w-72 xl:w-80 flex-shrink-0 flex flex-col gap-4 no-print tv-hide">
+            
+            <!-- Live Presentation Timer Widget -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center space-x-1.5 text-xs font-extrabold uppercase tracking-wider text-indigo-950">
+                        <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>Cronómetro en Vivo</span>
+                    </div>
+                    <span id="timer-badge" class="px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-slate-100 text-slate-600 uppercase">Listo</span>
+                </div>
+
+                <!-- Display -->
+                <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-xl p-3.5 text-center my-2 font-mono text-3xl font-extrabold tracking-widest relative overflow-hidden shadow-inner">
+                    <span id="timer-display">05:00</span>
+                    <div id="timer-progress-bar" class="absolute bottom-0 left-0 h-1.5 bg-gradient-to-r from-emerald-400 to-sky-400 transition-all duration-300" style="width: 100%;"></div>
+                </div>
+
+                <!-- Presets -->
+                <div class="grid grid-cols-3 gap-1.5 my-2">
+                    <button onclick="setTimerPreset(180)" class="px-2 py-1.5 bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-bold rounded-lg transition-colors text-center">3 min</button>
+                    <button onclick="setTimerPreset(300)" class="px-2 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold rounded-lg transition-colors text-center">5 min</button>
+                    <button onclick="setTimerPreset(420)" class="px-2 py-1.5 bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-bold rounded-lg transition-colors text-center">7 min</button>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex items-center space-x-2 pt-1">
+                    <button id="timer-start-btn" onclick="toggleTimer()" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center space-x-1.5 shadow-sm">
+                        <svg id="timer-play-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                        <span id="timer-btn-text">Iniciar</span>
+                    </button>
+                    <button onclick="resetTimer()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors">
+                        Reiniciar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Teams List Navigator -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex-1 flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-indigo-950 flex items-center space-x-1.5">
+                        <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        <span>Equipos del Grupo</span>
+                    </h3>
+                    <button onclick="addNewTeam()" class="text-xs font-bold text-indigo-700 hover:text-indigo-900 flex items-center space-x-1 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-lg border border-indigo-200 transition-colors">
+                        <span>+ Nuevo</span>
+                    </button>
+                </div>
+
+                <div id="teams-list-container" class="space-y-2 flex-1 overflow-y-auto max-h-[340px] pr-1">
+                    <!-- Teams rendered dynamically -->
+                </div>
+
+                <div class="pt-3 mt-3 border-t border-slate-100 text-[11px] text-slate-500 flex justify-between items-center">
+                    <span>Total Equipos: <strong id="total-teams-count" class="text-slate-800">0</strong></span>
+                    <button onclick="duplicateCurrentTeam()" class="hover:text-indigo-600 font-semibold underline">Duplicar Actual</button>
+                </div>
+            </div>
+
+            <!-- Quick Instructions / Legend -->
+            <div class="bg-gradient-to-br from-indigo-50 to-violet-50 rounded-2xl p-4 border border-indigo-100 text-xs text-slate-700 space-y-2">
+                <p class="font-extrabold text-indigo-950 flex items-center space-x-1.5">
+                    <svg class="w-4 h-4 text-indigo-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <span>Estructura CEFR A2:</span>
+                </p>
+                <ul class="space-y-1.5 list-disc list-inside text-[11px] text-slate-600">
+                    <li><strong>Part I (Indiv 12p):</strong> C1 Gramática & Adverbios, C2 Vocabulario, C3 Pronunciación.</li>
+                    <li><strong>Part II (Equipo 8p):</strong> C4 Material Visual, C5 Trabajo en Equipo.</li>
+                    <li><strong>Calificación (0-10):</strong> (Part I + Part II) ÷ 2.</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- MAIN EVALUATION PANEL -->
+        <main class="flex-1 space-y-6 min-w-0">
+
+            <!-- TEAM SUMMARY TRACKER CARD -->
+            <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+                <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800">
+                    <div class="flex items-center space-x-3 flex-1 min-w-[240px]">
+                        <span class="px-3 py-1.5 bg-indigo-500/25 text-indigo-200 border border-indigo-400/30 text-xs font-extrabold rounded-xl uppercase tracking-wider" id="active-team-badge">Equipo 1</span>
+                        <div class="flex-1">
+                            <label class="block text-[10px] uppercase font-bold text-indigo-300 tracking-wider">Nombre del Equipo / Tema de Exposición</label>
+                            <input type="text" id="team-topic-input" onchange="updateActiveTeamTopic(this.value)" placeholder="Ej. Daily Routines of Teenagers" class="w-full bg-white/10 text-white font-bold text-sm rounded-xl px-3 py-1.5 mt-0.5 border border-white/15 focus:outline-none focus:border-amber-300 transition-colors">
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4 no-print">
+                        <div class="text-right bg-amber-500/15 px-3.5 py-1.5 rounded-xl border border-amber-400/30">
+                            <div class="text-[10px] uppercase tracking-wider text-amber-200 font-bold">Puntaje Equipo (Part II)</div>
+                            <div class="text-lg font-black text-amber-300" id="team-part2-score-summary">0 / 8 pts</div>
+                        </div>
+
+                        <button onclick="deleteCurrentTeam()" class="p-2 text-slate-400 hover:text-rose-400 hover:bg-white/10 rounded-xl transition-colors tv-hide" title="Eliminar este equipo">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SCORE SHEET TRACKER TABLE -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100/90 text-[11px] font-extrabold text-slate-600 uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-3 px-3 w-10 text-center">#</th>
+                                <th class="py-3 px-3 min-w-[150px]">Estudiante</th>
+                                <th class="py-3 px-2 text-center" title="Grammar & Frequency Adverbs">C1: Gram (4)</th>
+                                <th class="py-3 px-2 text-center" title="Vocabulary & Content">C2: Vocab (4)</th>
+                                <th class="py-3 px-2 text-center" title="Pronunciation & Oral Delivery">C3: Deliv (4)</th>
+                                <th class="py-3 px-3 text-center bg-indigo-50/70 text-indigo-950">Part I (/12)</th>
+                                <th class="py-3 px-3 text-center bg-amber-50 text-amber-900 border-x border-amber-200/60">+ Part II (/8)</th>
+                                <th class="py-3 px-3 text-center">Final (/20)</th>
+                                <th class="py-3 px-3 text-center">Nota (÷2)</th>
+                                <th class="py-3 px-3 text-center no-print tv-hide">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-table-body" class="divide-y divide-slate-200 text-sm">
+                            <!-- Student rows rendered dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Add Student Footer Toolbar -->
+                <div class="p-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 no-print tv-hide">
+                    <button onclick="addStudentToCurrentTeam()" class="px-3.5 py-2 bg-white hover:bg-indigo-50 text-indigo-700 font-bold text-xs rounded-xl border border-indigo-200 shadow-sm transition-colors flex items-center space-x-1.5">
+                        <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+                        <span>+ Agregar Estudiante</span>
+                    </button>
+                    <span class="text-xs text-slate-500">Haz clic sobre un alumno en la tabla para evaluarlo en la matriz de abajo.</span>
+                </div>
+            </section>
+
+            <!-- INTERACTIVE RUBRIC EVALUATION MATRIX -->
+            <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden tv-hide">
+                <div class="bg-gradient-to-r from-indigo-900 to-violet-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-indigo-950">
+                    <div>
+                        <h2 class="font-extrabold text-base flex items-center space-x-2">
+                            <span>Matriz Interactiva de Evaluación</span>
+                            <span class="text-[11px] bg-white/15 text-indigo-100 font-semibold px-2.5 py-0.5 rounded-full border border-white/20">CEFR Level A2</span>
+                        </h2>
+                        <p class="text-xs text-indigo-200 mt-0.5">Selecciona los descriptores correspondientes para calcular automáticamente las notas.</p>
+                    </div>
+
+                    <!-- Active Student Selector Pill Tabs -->
+                    <div id="student-tabs-selector" class="flex flex-wrap gap-1.5 bg-indigo-950/80 p-1.5 rounded-xl border border-indigo-800">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- LIVE FREQUENCY ADVERBS TAP TRACKER -->
+                <div class="bg-gradient-to-r from-indigo-50/90 via-violet-50/70 to-sky-50/90 border-b border-indigo-100 p-4 no-print">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-indigo-950">Contador en Vivo: Frequency Adverbs (Estudiante Activo)</h3>
+                        </div>
+                        <span class="text-[11px] text-indigo-700 font-medium">Toca cada adverbio cada vez que el alumno lo utilice al exponer:</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+                        <button onclick="incrementAdverb('always')" class="relative flex flex-col items-center justify-center p-2.5 bg-white hover:bg-indigo-600 border border-indigo-200 rounded-xl shadow-sm transition-all active:scale-95 group">
+                            <span class="text-xs font-extrabold text-indigo-950 group-hover:text-white uppercase tracking-wide">always</span>
+                            <span id="adv-count-always" class="mt-1 inline-flex items-center justify-center px-2.5 py-0.5 text-xs font-extrabold bg-indigo-100 text-indigo-800 group-hover:bg-white group-hover:text-indigo-700 rounded-full transition-colors">0</span>
+                        </button>
+                        <button onclick="incrementAdverb('usually')" class="relative flex flex-col items-center justify-center p-2.5 bg-white hover:bg-indigo-600 border border-indigo-200 rounded-xl shadow-sm transition-all active:scale-95 group">
+                            <span class="text-xs font-extrabold text-indigo-950 group-hover:text-white uppercase tracking-wide">usually</span>
+                            <span id="adv-count-usually" class="mt-1 inline-flex items-center justify-center px-2.5 py-0.5 text-xs font-extrabold bg-indigo-100 text-indigo-800 group-hover:bg-white group-hover:text-indigo-700 rounded-full transition-colors">0</span>
+                        </button>
+                        <button onclick="incrementAdverb('often')" class="relative flex flex-col items-center justify-center p-2.5 bg-white hover:bg-indigo-600 border border-indigo-200 rounded-xl shadow-sm transition-all active:scale-95 group">
+                            <span class="text-xs font-extrabold text-indigo-950 group-hover:text-white uppercase tracking-wide">often</span>
+                            <span id="adv-count-often" class="mt-1 inline-flex items-center justify-center px-2.5 py-0.5 text-xs font-extrabold bg-indigo-100 text-indigo-800 group-hover:bg-white group-hover:text-indigo-700 rounded-full transition-colors">0</span>
+                        </button>
+                        <button onclick="incrementAdverb('sometimes')" class="relative flex flex-col items-center justify-center p-2.5 bg-white hover:bg-indigo-600 border border-indigo-200 rounded-xl shadow-sm transition-all active:scale-95 group">
+                            <span class="text-xs font-extrabold text-indigo-950 group-hover:text-white uppercase tracking-wide">sometimes</span>
+                            <span id="adv-count-sometimes" class="mt-1 inline-flex items-center justify-center px-2.5 py-0.5 text-xs font-extrabold bg-indigo-100 text-indigo-800 group-hover:bg-white group-hover:text-indigo-700 rounded-full transition-colors">0</span>
+                        </button>
+                        <button onclick="incrementAdverb('rarely')" class="relative flex flex-col items-center justify-center p-2.5 bg-white hover:bg-indigo-600 border border-indigo-200 rounded-xl shadow-sm transition-all active:scale-95 group">
+                            <span class="text-xs font-extrabold text-indigo-950 group-hover:text-white uppercase tracking-wide">rarely</span>
+                            <span id="adv-count-rarely" class="mt-1 inline-flex items-center justify-center px-2.5 py-0.5 text-xs font-extrabold bg-indigo-100 text-indigo-800 group-hover:bg-white group-hover:text-indigo-700 rounded-full transition-colors">0</span>
+                        </button>
+                        <button onclick="incrementAdverb('never')" class="relative flex flex-col items-center justify-center p-2.5 bg-white hover:bg-indigo-600 border border-indigo-200 rounded-xl shadow-sm transition-all active:scale-95 group">
+                            <span class="text-xs font-extrabold text-indigo-950 group-hover:text-white uppercase tracking-wide">never</span>
+                            <span id="adv-count-never" class="mt-1 inline-flex items-center justify-center px-2.5 py-0.5 text-xs font-extrabold bg-indigo-100 text-indigo-800 group-hover:bg-white group-hover:text-indigo-700 rounded-full transition-colors">0</span>
+                        </button>
+                    </div>
+                    <div class="mt-2.5 flex justify-end">
+                        <button onclick="resetAdverbTracker()" class="text-[11px] text-slate-500 hover:text-rose-600 font-semibold underline">Reiniciar contadores del alumno</button>
+                    </div>
+                </div>
+
+                <!-- PART I: INDIVIDUAL PERFORMANCE CRITERIA -->
+                <div class="p-5 space-y-6">
+                    <div class="border-b border-slate-200 pb-2.5 flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-extrabold text-slate-900 text-sm uppercase tracking-wide flex items-center space-x-2">
+                            <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs font-black">I</span>
+                            <span>Part I: Individual Performance (Evaluando a: <strong id="active-student-name-display" class="text-indigo-600 font-black">Student 1</strong>)</span>
+                        </h3>
+                        <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-100">Max 12 pts</span>
+                    </div>
+
+                    <!-- CRITERION 1: GRAMMAR & FREQUENCY ADVERBS -->
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <label class="font-extrabold text-xs text-slate-800 uppercase tracking-wider">
+                                1. Grammar & Frequency Adverbs (Target Structure)
+                            </label>
+                            <span id="badge-c1-score" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">0 / 4 pts</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+                            <div onclick="selectScore(1, 4)" id="c1-card-4" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-emerald-400 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">4 pts - Excellent</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The student consistently uses a variety of frequency adverbs in the correct position (before main verbs, after to be) alongside accurate A2 structures. Minor errors do not affect meaning.</p>
+                            </div>
+                            <div onclick="selectScore(1, 3)" id="c1-card-3" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-sky-400 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-lg border border-sky-200">3 pts - Good</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The student uses frequency adverbs and basic A2 grammar mostly accurately, with occasional word-order or verb-ending mistakes that do not block understanding.</p>
+                            </div>
+                            <div onclick="selectScore(1, 2)" id="c1-card-2" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-amber-400 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-lg border border-amber-200">2 pts - Regular</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The student attempts to use frequency adverbs, but shows frequent errors in word order or basic A2 grammar that sometimes make ideas unclear.</p>
+                            </div>
+                            <div onclick="selectScore(1, 1)" id="c1-card-1" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-rose-400 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-lg border border-rose-200">1 pt - Needs Impr.</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The student rarely uses frequency adverbs or places them incorrectly; frequent basic grammar errors make the message difficult to follow.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CRITERION 2: VOCABULARY & CONTENT -->
+                    <div class="space-y-2.5 pt-2 border-t border-slate-100">
+                        <div class="flex items-center justify-between">
+                            <label class="font-extrabold text-xs text-slate-800 uppercase tracking-wider">
+                                2. Vocabulary & Content
+                            </label>
+                            <span id="badge-c2-score" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">0 / 4 pts</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+                            <div onclick="selectScore(2, 4)" id="c2-card-4" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-emerald-400 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">4 pts - Excellent</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The student uses appropriate, varied A2 vocabulary related to the topic; their assigned part of the project is complete, relevant, and easy to follow.</p>
+                            </div>
+                            <div onclick="selectScore(2, 3)" id="c2-card-3" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-sky-400 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-lg border border-sky-200">3 pts - Good</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The student uses adequate A2 vocabulary to explain their part; covers most required information with minor gaps or occasional repetition.</p>
+                            </div>
+                            <div onclick="selectScore(2, 2)" id="c2-card-2" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-amber-400 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-lg border border-amber-200">2 pts - Regular</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The student uses limited or repetitive basic vocabulary; covers only part of their assigned content or relies occasionally on Spanish words.</p>
+                            </div>
+                            <div onclick="selectScore(2, 1)" id="c2-card-1" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-rose-400 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-lg border border-rose-200">1 pt - Needs Impr.</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The student's vocabulary is insufficient for the A2 task; their information is incomplete, minimal, or off-topic.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CRITERION 3: PRONUNCIATION & ORAL DELIVERY -->
+                    <div class="space-y-2.5 pt-2 border-t border-slate-100">
+                        <div class="flex items-center justify-between">
+                            <label class="font-extrabold text-xs text-slate-800 uppercase tracking-wider">
+                                3. Pronunciation & Oral Delivery
+                            </label>
+                            <span id="badge-c3-score" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">0 / 4 pts</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+                            <div onclick="selectScore(3, 4)" id="c3-card-4" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-emerald-400 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">4 pts - Excellent</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The student speaks clearly with intelligible A2 pronunciation; maintains eye contact and speaks naturally using brief cue cards rather than reading from visuals.</p>
+                            </div>
+                            <div onclick="selectScore(3, 3)" id="c3-card-3" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-sky-400 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-lg border border-sky-200">3 pts - Good</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The student has generally clear pronunciation with natural A2 pauses; refers to notes or visuals occasionally while still engaging the audience.</p>
+                            </div>
+                            <div onclick="selectScore(3, 2)" id="c3-card-2" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-amber-400 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-lg border border-amber-200">2 pts - Regular</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The student's frequent pauses or mispronunciations require listener effort; relies heavily on reading directly from slides/posters or notes.</p>
+                            </div>
+                            <div onclick="selectScore(3, 1)" id="c3-card-1" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-rose-400 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-lg border border-rose-200">1 pt - Needs Impr.</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The student is very difficult to understand due to pronunciation or long silences; reads their entire script with little or no audience contact.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Individual Notes -->
+                    <div class="pt-2 border-t border-slate-100">
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="block text-xs font-extrabold text-slate-800 uppercase tracking-wider">Observaciones Individuales (Estudiante Activo)</label>
+                            <button onclick="autoFillIndividualComment()" class="text-[11px] font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 bg-indigo-50 px-2.5 py-0.5 rounded-lg border border-indigo-200 transition-colors">
+                                <span>✨ Autocompletar Sugerencia A2</span>
+                            </button>
+                        </div>
+                        <textarea id="individual-notes-input" onchange="updateIndividualNotes(this.value)" rows="2" placeholder="Escribe notas específicas del desempeño individual del estudiante..." class="w-full text-xs p-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"></textarea>
+                    </div>
+                </div>
+
+                <!-- PART II: SHARED TEAM SCORE CRITERIA -->
+                <div class="p-5 bg-gradient-to-br from-amber-50/60 via-orange-50/30 to-amber-50/50 border-t-2 border-amber-200 space-y-6">
+                    <div class="border-b border-amber-200/80 pb-2.5 flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-extrabold text-amber-950 text-sm uppercase tracking-wide flex items-center space-x-2">
+                            <span class="w-6 h-6 rounded-lg bg-amber-600 text-white flex items-center justify-center text-xs font-black">II</span>
+                            <span>Part II: Collaborative & Visual Product (Shared Team Score)</span>
+                        </h3>
+                        <span class="text-xs font-extrabold text-amber-900 bg-amber-100 px-3 py-1 rounded-full border border-amber-200">Max 8 pts (Puntaje compartido del equipo)</span>
+                    </div>
+
+                    <!-- CRITERION 4: VISUAL MATERIAL -->
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <label class="font-extrabold text-xs text-slate-800 uppercase tracking-wider">
+                                4. Visual Material
+                            </label>
+                            <span id="badge-c4-score" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">0 / 4 pts</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+                            <div onclick="selectTeamScore(4, 4)" id="c4-card-4" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-amber-500 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">4 pts - Excellent</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The team's visuals (slides/poster) are neat, attractive, and directly support the talk; uses images and short keywords (no walls of text) with accurate spelling.</p>
+                            </div>
+                            <div onclick="selectTeamScore(4, 3)" id="c4-card-3" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-amber-500 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-lg border border-sky-200">3 pts - Good</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The team's visuals are clean and relevant; mostly uses images and keywords, though some sections contain too much text or minor spelling errors.</p>
+                            </div>
+                            <div onclick="selectTeamScore(4, 2)" id="c4-card-2" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-amber-500 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-lg border border-amber-200">2 pts - Regular</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The team's visuals are basic or cluttered with full sentences copied from a script; several spelling mistakes are visible.</p>
+                            </div>
+                            <div onclick="selectTeamScore(4, 1)" id="c4-card-1" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-amber-500 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-lg border border-rose-200">1 pt - Needs Impr.</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The team's visual material is incomplete, disorganized, hard to read, or missing altogether.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CRITERION 5: TEAMWORK & ORGANIZATION -->
+                    <div class="space-y-2.5 pt-2 border-t border-amber-200/60">
+                        <div class="flex items-center justify-between">
+                            <label class="font-extrabold text-xs text-slate-800 uppercase tracking-wider">
+                                5. Teamwork & Organization
+                            </label>
+                            <span id="badge-c5-score" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">0 / 4 pts</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+                            <div onclick="selectTeamScore(5, 4)" id="c5-card-4" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-amber-500 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">4 pts - Excellent</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The presentation follows a clear structure (intro, body, conclusion); all team members participate equally with smooth transitions.</p>
+                            </div>
+                            <div onclick="selectTeamScore(5, 3)" id="c5-card-3" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-amber-500 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-lg border border-sky-200">3 pts - Good</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The presentation is mostly organized; all members speak, though participation or transitions between speakers are slightly uneven.</p>
+                            </div>
+                            <div onclick="selectTeamScore(5, 2)" id="c5-card-2" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-amber-500 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-lg border border-amber-200">2 pts - Regular</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">Organization is loosely connected; one or two members dominate while others speak very little, with awkward transitions.</p>
+                            </div>
+                            <div onclick="selectTeamScore(5, 1)" id="c5-card-1" class="criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-amber-500 bg-white cursor-pointer space-y-1.5 relative">
+                                <span class="inline-block text-xs font-extrabold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-lg border border-rose-200">1 pt - Needs Impr.</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">The presentation lacks clear structure or coordination; participation is heavily unequal and the team appears unprepared.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shared Team Notes -->
+                    <div class="pt-2 border-t border-amber-200/60">
+                        <label class="block text-xs font-extrabold text-amber-950 uppercase tracking-wider mb-1">Notas Generales del Equipo / Visuales y Organización</label>
+                        <textarea id="team-notes-input" onchange="updateTeamNotes(this.value)" rows="2" placeholder="Ej. Diapositivas con excelente apoyo visual. Buena transición entre los integrantes..." class="w-full text-xs p-3 bg-white border border-amber-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NEW INTERACTIVE SECTION: RESULTADOS FINALES & ACCIÓN INMEDIATA (Replaces static dead-end) -->
+            <section class="bg-white rounded-2xl border border-indigo-200/90 shadow-md overflow-hidden no-print">
+                <div class="bg-gradient-to-r from-indigo-950 via-violet-900 to-indigo-950 text-white p-5 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span class="p-1.5 bg-amber-400/20 text-amber-300 rounded-lg border border-amber-400/30">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </span>
+                            <h2 class="text-base sm:text-lg font-extrabold tracking-tight">Resultados Finales & Acción Inmediata</h2>
+                        </div>
+                        <p class="text-xs text-indigo-200 mt-1">Convierte las calificaciones y notas en reportes listos para enviar, archivar en historial o abrir en cualquier formato.</p>
+                    </div>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="saveCurrentTeamToHistory()" class="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-indigo-950 font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center space-x-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Registrar en Historial Oficial</span>
+                        </button>
+                        <button onclick="openNewWindowRubricReport()" class="px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-xs rounded-xl transition-all flex items-center space-x-1.5">
+                            <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            <span>Abrir en Nueva Ventana</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Team Analytics KPIs -->
+                <div class="p-5 bg-slate-50/70 border-b border-slate-200">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Promedio del Equipo</div>
+                            <div class="mt-1 flex items-baseline justify-between">
+                                <span id="kpi-team-avg" class="text-2xl font-black text-indigo-700">0.0</span>
+                                <span class="text-xs font-bold text-slate-500">/ 10 pts</span>
+                            </div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Mejor Desempeño</div>
+                            <div class="mt-1 truncate">
+                                <span id="kpi-top-student" class="text-sm font-extrabold text-emerald-700">—</span>
+                                <div id="kpi-top-score" class="text-xs font-semibold text-slate-500">0 / 20 pts</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Área de Refuerzo</div>
+                            <div class="mt-1 truncate">
+                                <span id="kpi-weakest-criterion" class="text-sm font-extrabold text-amber-700">—</span>
+                                <div id="kpi-weakest-desc" class="text-xs font-semibold text-slate-500">Promedio criterio</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Adverbios Detectados</div>
+                            <div class="mt-1 flex items-baseline justify-between">
+                                <span id="kpi-total-adverbs" class="text-2xl font-black text-violet-700">0</span>
+                                <span id="kpi-top-adverb" class="text-xs font-bold text-violet-600 truncate max-w-[90px]">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Individual Actionable Student Report Cards -->
+                <div class="p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Boletas Individuales Listas para Compartir o Descargar</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="downloadExcelXLS()" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold transition-colors flex items-center gap-1">
+                                <span>📊 Excel (.xls separado)</span>
+                            </button>
+                            <button onclick="downloadWordDOC()" class="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-xl text-xs font-bold transition-colors flex items-center gap-1">
+                                <span>📄 Word (.doc)</span>
+                            </button>
+                            <button onclick="copyShareableLink()" class="px-3 py-1.5 bg-violet-50 hover:bg-violet-100 text-violet-800 border border-violet-200 rounded-xl text-xs font-bold transition-colors flex items-center gap-1">
+                                <span>🔗 Copiar Enlace Directo</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="actionable-student-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- Persistent Evaluation History Log -->
+                <div class="p-5 bg-slate-50 border-t border-slate-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center space-x-2">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-indigo-950">Historial de Evaluaciones Guardadas (<span id="history-count-badge">0</span>)</h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="history-search-input" oninput="renderEvaluationHistory()" placeholder="Buscar alumno o equipo..." class="text-xs px-3 py-1.5 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                            <button onclick="clearEvaluationHistory()" class="text-xs font-semibold text-rose-600 hover:text-rose-800 underline">Limpiar historial</button>
+                        </div>
+                    </div>
+
+                    <div id="evaluation-history-container" class="space-y-2 max-h-72 overflow-y-auto">
+                        <!-- History entries rendered dynamically -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- UNIVERSAL EXPORT & NEW WINDOW MODAL -->
+    <div id="export-hub-modal" class="fixed inset-0 bg-slate-950/65 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-950 to-violet-900 text-white px-6 py-4 flex justify-between items-center">
+                <div>
+                    <h3 class="text-base font-extrabold">Exportar y Abrir Rúbrica en Cualquier Aplicación</h3>
+                    <p class="text-xs text-indigo-200">Archivos universales sin bloqueos de permisos y con columnas separadas.</p>
+                </div>
+                <button onclick="closeExportHubModal()" class="text-white/70 hover:text-white text-2xl leading-none">&times;</button>
+            </div>
+
+            <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+                <!-- Open in New Window / Print / Save PDF -->
+                <button onclick="openNewWindowRubricReport(); closeExportHubModal();" class="p-4 rounded-2xl border-2 border-indigo-200 hover:border-indigo-500 bg-indigo-50/50 hover:bg-indigo-50 text-left transition-all flex items-start space-x-3 group">
+                    <div class="p-2.5 bg-indigo-600 text-white rounded-xl shadow-sm group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </div>
+                    <div>
+                        <div class="font-extrabold text-indigo-950 text-sm">Abrir en Nueva Ventana / PDF</div>
+                        <p class="text-slate-600 mt-0.5">Abre la rúbrica completa y resultados en una pestaña independiente lista para imprimir o guardar como PDF.</p>
+                    </div>
+                </button>
+
+                <!-- Microsoft Excel (.xls with separated cells) -->
+                <button onclick="downloadExcelXLS(); closeExportHubModal();" class="p-4 rounded-2xl border-2 border-emerald-200 hover:border-emerald-500 bg-emerald-50/50 hover:bg-emerald-50 text-left transition-all flex items-start space-x-3 group">
+                    <div class="p-2.5 bg-emerald-600 text-white rounded-xl shadow-sm group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <div>
+                        <div class="font-extrabold text-emerald-950 text-sm">Excel con Casillas Separadas (.xls)</div>
+                        <p class="text-slate-600 mt-0.5">Archivo nativo para Excel y LibreOffice con columnas separadas, bordes y colores.</p>
+                    </div>
+                </button>
+
+                <!-- Microsoft Word / Google Docs (.doc) -->
+                <button onclick="downloadWordDOC(); closeExportHubModal();" class="p-4 rounded-2xl border-2 border-sky-200 hover:border-sky-500 bg-sky-50/50 hover:bg-sky-50 text-left transition-all flex items-start space-x-3 group">
+                    <div class="p-2.5 bg-sky-600 text-white rounded-xl shadow-sm group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <div>
+                        <div class="font-extrabold text-sky-950 text-sm">Documento Word (.doc)</div>
+                        <p class="text-slate-600 mt-0.5">Editable en Microsoft Word, Google Docs o WPS sin restricciones de permisos.</p>
+                    </div>
+                </button>
+
+                <!-- Separated CSV (Semicolon & Comma compatible) -->
+                <button onclick="exportToCSV(); closeExportHubModal();" class="p-4 rounded-2xl border-2 border-amber-200 hover:border-amber-500 bg-amber-50/50 hover:bg-amber-50 text-left transition-all flex items-start space-x-3 group">
+                    <div class="p-2.5 bg-amber-600 text-white rounded-xl shadow-sm group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path></svg>
+                    </div>
+                    <div>
+                        <div class="font-extrabold text-amber-950 text-sm">CSV Universal Separado (.csv)</div>
+                        <p class="text-slate-600 mt-0.5">Incluye directiva <code class="bg-amber-100 px-1 rounded">sep=;</code> y UTF-8 para que Excel separe cada celda automáticamente.</p>
+                    </div>
+                </button>
+
+                <!-- Self-Contained Shareable Link -->
+                <button onclick="copyShareableLink(); closeExportHubModal();" class="sm:col-span-2 p-4 rounded-2xl border-2 border-violet-200 hover:border-violet-500 bg-violet-50/50 hover:bg-violet-50 text-left transition-all flex items-center justify-between gap-3 group">
+                    <div class="flex items-start space-x-3">
+                        <div class="p-2.5 bg-violet-600 text-white rounded-xl shadow-sm group-hover:scale-105 transition-transform">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                        </div>
+                        <div>
+                            <div class="font-extrabold text-violet-950 text-sm">Enlace Directo Universal (Sin Permisos ni Cuentas)</div>
+                            <p class="text-slate-600 mt-0.5">Copia una URL con todos los datos incrustados para abrir la evaluación en cualquier navegador, móvil o tablet.</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1.5 bg-violet-600 text-white font-bold rounded-xl shrink-0">Copiar Link</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOMIZE / ADAPT RUBRIC MODAL -->
+    <div id="customize-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-xl w-full p-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+                <h3 class="text-base font-extrabold text-slate-900 flex items-center space-x-2">
+                    <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    <span>Adaptar Rúbrica</span>
+                </h3>
+                <button onclick="closeCustomizeModal()" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
+            </div>
+            
+            <p class="text-xs text-slate-600">Personaliza el título, tema gramatical o escala de conversión de notas.</p>
+
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Título del Proyecto / Rúbrica</label>
+                    <input type="text" id="custom-title-input" class="w-full p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Objetivo Gramatical / Tema Evaluado</label>
+                    <input type="text" id="custom-subtitle-input" class="w-full p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Divisor de Nota Final</label>
+                        <select id="custom-divisor-input" class="w-full p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="2">÷ 2 (Escala 0 – 10 p) [Por Defecto]</option>
+                            <option value="0.2">÷ 0.2 (Escala 0 – 100 p)</option>
+                            <option value="1">÷ 1 (Escala 0 – 20 p)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Nivel Marco Común</label>
+                        <input type="text" disabled value="CEFR Level A2 – Teens" class="w-full p-2.5 bg-slate-100 text-slate-500 border border-slate-200 rounded-xl">
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end space-x-2 border-t border-slate-100 pt-3">
+                <button onclick="closeCustomizeModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl">Cancelar</button>
+                <button onclick="saveCustomSettings()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl shadow-sm">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM CONFIRMATION MODAL -->
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-6 space-y-4">
+            <h3 id="confirm-modal-title" class="text-base font-extrabold text-slate-900">¿Estás seguro?</h3>
+            <p id="confirm-modal-msg" class="text-xs text-slate-600">Esta acción no se puede deshacer.</p>
+            <div class="flex justify-end space-x-2 pt-2 border-t border-slate-100">
+                <button onclick="closeConfirmModal(false)" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl">Cancelar</button>
+                <button id="confirm-modal-ok-btn" onclick="closeConfirmModal(true)" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold rounded-xl shadow-sm">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION SYSTEM -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none no-print"></div>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+        const STORAGE_KEY = 'cefr_a2_rubric_app_state_v2';
+
+        const DEFAULT_DESCRIPTORS = {
+            c1: {
+                4: "The student consistently uses a variety of frequency adverbs in the correct position (before main verbs, after to be) alongside accurate A2 structures. Minor errors do not affect meaning.",
+                3: "The student uses frequency adverbs and basic A2 grammar mostly accurately, with occasional word-order or verb-ending mistakes that do not block understanding.",
+                2: "The student attempts to use frequency adverbs, but shows frequent errors in word order or basic A2 grammar that sometimes make ideas unclear.",
+                1: "The student rarely uses frequency adverbs or places them incorrectly; frequent basic grammar errors make the message difficult to follow."
+            },
+            c2: {
+                4: "The student uses appropriate, varied A2 vocabulary related to the topic; their assigned part of the project is complete, relevant, and easy to follow.",
+                3: "The student uses adequate A2 vocabulary to explain their part; covers most required information with minor gaps or occasional repetition.",
+                2: "The student uses limited or repetitive basic vocabulary; covers only part of their assigned content or relies occasionally on Spanish words.",
+                1: "The student's vocabulary is insufficient for the A2 task; their information is incomplete, minimal, or off-topic."
+            },
+            c3: {
+                4: "The student speaks clearly with intelligible A2 pronunciation; maintains eye contact and speaks naturally using brief cue cards rather than reading from visuals.",
+                3: "The student has generally clear pronunciation with natural A2 pauses; refers to notes or visuals occasionally while still engaging the audience.",
+                2: "The student's frequent pauses or mispronunciations require listener effort; relies heavily on reading directly from slides/posters or notes.",
+                1: "The student is very difficult to understand due to pronunciation or long silences; reads their entire script with little or no audience contact."
+            },
+            c4: {
+                4: "The team's visuals (slides/poster) are neat, attractive, and directly support the talk; uses images and short keywords (no walls of text) with accurate spelling.",
+                3: "The team's visuals are clean and relevant; mostly uses images and keywords, though some sections contain too much text or minor spelling errors.",
+                2: "The team's visuals are basic or cluttered with full sentences copied from a script; several spelling mistakes are visible.",
+                1: "The team's visual material is incomplete, disorganized, hard to read, or missing altogether."
+            },
+            c5: {
+                4: "The presentation follows a clear structure (intro, body, conclusion); all team members participate equally with smooth transitions.",
+                3: "The presentation is mostly organized; all members speak, though participation or transitions between speakers are slightly uneven.",
+                2: "Organization is loosely connected; one or two members dominate while others speak very little, with awkward transitions.",
+                1: "The presentation lacks clear structure or coordination; participation is heavily unequal and the team appears unprepared."
+            }
+        };
+
+        let appState = {
+            metadata: {
+                className: '2°B Secondary – Morning',
+                date: new Date().toISOString().split('T')[0],
+                title: 'Analytic Rubric: Oral Group Project (CEFR Level A2 – Teens)',
+                subtitle: 'Target Grammar: Frequency Adverbs (always, usually, often, sometimes, rarely, never) & Present Simple',
+                divisor: 2
+            },
+            activeTeamId: null,
+            activeStudentId: null,
+            teams: [],
+            history: []
+        };
+
+        function createDefaultTeam(index) {
+            const teamId = 'team_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4);
+            return {
+                id: teamId,
+                name: `Equipo ${index}`,
+                topic: `Topic ${index}: Daily Routines of Teenagers`,
+                c4: 3,
+                c5: 3,
+                teamNotes: '',
+                students: [
+                    { id: 'std_' + Date.now() + '_1', name: 'Student 1', c1: 3, c2: 3, c3: 3, notes: '', adverbs: { always: 0, usually: 0, often: 0, sometimes: 0, rarely: 0, never: 0 } },
+                    { id: 'std_' + Date.now() + '_2', name: 'Student 2', c1: 3, c2: 3, c3: 3, notes: '', adverbs: { always: 0, usually: 0, often: 0, sometimes: 0, rarely: 0, never: 0 } },
+                    { id: 'std_' + Date.now() + '_3', name: 'Student 3', c1: 3, c2: 3, c3: 3, notes: '', adverbs: { always: 0, usually: 0, often: 0, sometimes: 0, rarely: 0, never: 0 } },
+                    { id: 'std_' + Date.now() + '_4', name: 'Student 4', c1: 3, c2: 3, c3: 3, notes: '', adverbs: { always: 0, usually: 0, often: 0, sometimes: 0, rarely: 0, never: 0 } }
+                ]
+            };
+        }
+
+        window.onload = function() {
+            loadAppState();
+            renderApp();
+            initTimer();
+        };
+
+        function saveAppState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error('LocalStorage write error', e);
+            }
+        }
+
+        function loadAppState() {
+            try {
+                // Check if URL has shared state hash (#data=...)
+                if (window.location.hash && window.location.hash.startsWith('#data=')) {
+                    const encoded = window.location.hash.slice(6);
+                    const decodedJson = decodeURIComponent(escape(atob(encoded)));
+                    const parsed = JSON.parse(decodedJson);
+                    if (parsed && parsed.teams) {
+                        appState = parsed;
+                        if (!appState.history) appState.history = [];
+                        saveAppState();
+                        history.replaceState(null, null, ' ');
+                        setTimeout(() => showToast('Evaluación cargada desde enlace compartido', 'success'), 300);
+                    }
+                } else {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved) {
+                        appState = JSON.parse(saved);
+                        if (!appState.history) appState.history = [];
+                    } else {
+                        const team1 = createDefaultTeam(1);
+                        appState.teams = [team1];
+                        appState.activeTeamId = team1.id;
+                        appState.activeStudentId = team1.students[0].id;
+                        saveAppState();
+                    }
+                }
+            } catch (e) {
+                const team1 = createDefaultTeam(1);
+                appState.teams = [team1];
+                appState.activeTeamId = team1.id;
+                appState.activeStudentId = team1.students[0].id;
+            }
+
+            if (!appState.teams.length) {
+                const team1 = createDefaultTeam(1);
+                appState.teams.push(team1);
+            }
+            if (!appState.activeTeamId || !appState.teams.find(t => t.id === appState.activeTeamId)) {
+                appState.activeTeamId = appState.teams[0].id;
+            }
+            const activeTeam = getActiveTeam();
+            if (!appState.activeStudentId || !activeTeam.students.find(s => s.id === appState.activeStudentId)) {
+                if (activeTeam.students.length) {
+                    appState.activeStudentId = activeTeam.students[0].id;
+                }
+            }
+        }
+
+        function getActiveTeam() {
+            return appState.teams.find(t => t.id === appState.activeTeamId) || appState.teams[0];
+        }
+
+        function getActiveStudent() {
+            const team = getActiveTeam();
+            return team.students.find(s => s.id === appState.activeStudentId) || team.students[0];
+        }
+
+        // SMART TV / PROJECTOR MODE TOGGLE
+        function toggleTVMode() {
+            document.body.classList.toggle('tv-mode');
+            const isTV = document.body.classList.contains('tv-mode');
+            document.getElementById('tv-mode-label').innerText = isTV ? 'Salir TV' : 'Modo TV';
+            showToast(isTV ? 'Modo Pantalla / Smart TV activado (vista amplia para proyector)' : 'Vista estándar restaurada', 'info');
+        }
+
+        // MAIN RENDER CONTROLLER
+        function renderApp() {
+            document.getElementById('global-class-name').value = appState.metadata.className || '';
+            document.getElementById('global-eval-date').value = appState.metadata.date || '';
+            document.getElementById('app-heading-title').innerText = appState.metadata.title;
+            document.getElementById('app-heading-subtitle').innerText = appState.metadata.subtitle;
+
+            document.getElementById('print-title').innerText = appState.metadata.title;
+            document.getElementById('print-subtitle').innerText = appState.metadata.subtitle;
+            document.getElementById('print-group-name').innerText = appState.metadata.className;
+            document.getElementById('print-date').innerText = appState.metadata.date;
+
+            renderTeamsSidebar();
+            renderActiveTeamTracker();
+            renderRubricMatrix();
+            renderFinalActionDashboard();
+            renderEvaluationHistory();
+        }
+
+        function renderTeamsSidebar() {
+            const container = document.getElementById('teams-list-container');
+            container.innerHTML = '';
+            document.getElementById('total-teams-count').innerText = appState.teams.length;
+
+            appState.teams.forEach((team, idx) => {
+                const isActive = team.id === appState.activeTeamId;
+                const div = document.createElement('div');
+                div.className = `p-3 rounded-xl border text-xs cursor-pointer transition-all flex items-center justify-between ${
+                    isActive 
+                    ? 'bg-indigo-50 border-indigo-400 font-extrabold text-indigo-950 shadow-sm' 
+                    : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700 font-medium'
+                }`;
+                div.onclick = () => switchActiveTeam(team.id);
+
+                const avgGrade = calculateTeamAverageGrade(team);
+
+                div.innerHTML = `
+                    <div class="flex items-center space-x-2 truncate">
+                        <span class="w-2.5 h-2.5 rounded-full ${isActive ? 'bg-indigo-600' : 'bg-slate-400'}"></span>
+                        <span class="truncate">${escapeHtml(team.name || ('Equipo ' + (idx + 1)))}</span>
+                    </div>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full ${getGradeBadgeClass(avgGrade)} font-mono font-bold">${avgGrade.toFixed(1)}</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function renderActiveTeamTracker() {
+            const team = getActiveTeam();
+            document.getElementById('active-team-badge').innerText = team.name || 'Equipo';
+            document.getElementById('team-topic-input').value = team.topic || '';
+
+            const teamPart2Score = (parseInt(team.c4) || 0) + (parseInt(team.c5) || 0);
+            document.getElementById('team-part2-score-summary').innerText = `${teamPart2Score} / 8 pts`;
+
+            const tbody = document.getElementById('students-table-body');
+            tbody.innerHTML = '';
+
+            team.students.forEach((student, index) => {
+                const isActive = student.id === appState.activeStudentId;
+                const c1 = parseInt(student.c1) || 0;
+                const c2 = parseInt(student.c2) || 0;
+                const c3 = parseInt(student.c3) || 0;
+                const part1Total = c1 + c2 + c3;
+                const finalScore = part1Total + teamPart2Score;
+                const divisor = appState.metadata.divisor || 2;
+                const grade = finalScore / divisor;
+
+                const tr = document.createElement('tr');
+                tr.className = `hover:bg-indigo-50/40 transition-colors ${isActive ? 'bg-indigo-50/70 font-semibold' : ''}`;
+                tr.onclick = (e) => {
+                    if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'BUTTON' && !e.target.closest('button')) {
+                        switchActiveStudent(student.id);
+                    }
+                };
+
+                tr.innerHTML = `
+                    <td class="py-3 px-3 text-center text-xs font-bold text-slate-400">${index + 1}</td>
+                    <td class="py-3 px-3">
+                        <input type="text" value="${escapeHtml(student.name)}" onchange="updateStudentName('${student.id}', this.value)" class="w-full bg-transparent font-bold text-slate-800 text-xs focus:bg-white border-b border-transparent focus:border-indigo-500 focus:outline-none px-1.5 py-1 rounded">
+                    </td>
+                    <td class="py-3 px-2 text-center">
+                        <div class="inline-flex space-x-1">
+                            ${[1, 2, 3, 4].map(val => `
+                                <button onclick="event.stopPropagation(); setStudentScoreDirect('${student.id}', 'c1', ${val})" class="w-6 h-6 text-xs font-extrabold rounded-lg transition-all ${c1 === val ? 'bg-indigo-600 text-white shadow-sm scale-105' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${val}</button>
+                            `).join('')}
+                        </div>
+                    </td>
+                    <td class="py-3 px-2 text-center">
+                        <div class="inline-flex space-x-1">
+                            ${[1, 2, 3, 4].map(val => `
+                                <button onclick="event.stopPropagation(); setStudentScoreDirect('${student.id}', 'c2', ${val})" class="w-6 h-6 text-xs font-extrabold rounded-lg transition-all ${c2 === val ? 'bg-indigo-600 text-white shadow-sm scale-105' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${val}</button>
+                            `).join('')}
+                        </div>
+                    </td>
+                    <td class="py-3 px-2 text-center">
+                        <div class="inline-flex space-x-1">
+                            ${[1, 2, 3, 4].map(val => `
+                                <button onclick="event.stopPropagation(); setStudentScoreDirect('${student.id}', 'c3', ${val})" class="w-6 h-6 text-xs font-extrabold rounded-lg transition-all ${c3 === val ? 'bg-indigo-600 text-white shadow-sm scale-105' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${val}</button>
+                            `).join('')}
+                        </div>
+                    </td>
+                    <td class="py-3 px-3 text-center font-extrabold text-indigo-900 bg-indigo-50/50 text-xs">${part1Total} / 12</td>
+                    <td class="py-3 px-3 text-center font-extrabold text-amber-900 bg-amber-50/60 border-x border-amber-200/50 text-xs">${teamPart2Score} / 8</td>
+                    <td class="py-3 px-3 text-center font-black text-slate-900 text-xs">${finalScore} / 20</td>
+                    <td class="py-3 px-3 text-center">
+                        <span class="inline-block px-2.5 py-1 text-xs font-black rounded-full font-mono shadow-sm ${getGradeBadgeClass(grade)}">
+                            ${grade.toFixed(1)}
+                        </span>
+                    </td>
+                    <td class="py-3 px-3 text-center no-print tv-hide space-x-1">
+                        <button onclick="event.stopPropagation(); copyStudentFeedback('${student.id}')" title="Copiar reporte de retroalimentación" class="p-1.5 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        </button>
+                        ${team.students.length > 1 ? `
+                            <button onclick="event.stopPropagation(); removeStudentFromCurrentTeam('${student.id}')" title="Eliminar estudiante" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        ` : ''}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderRubricMatrix() {
+            const team = getActiveTeam();
+            const student = getActiveStudent();
+
+            const tabsContainer = document.getElementById('student-tabs-selector');
+            tabsContainer.innerHTML = '';
+            team.students.forEach(s => {
+                const isActive = s.id === appState.activeStudentId;
+                const btn = document.createElement('button');
+                btn.className = `px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                    isActive 
+                    ? 'bg-amber-400 text-indigo-950 shadow-sm' 
+                    : 'text-indigo-200 hover:bg-white/10'
+                }`;
+                btn.innerText = s.name || 'Student';
+                btn.onclick = () => switchActiveStudent(s.id);
+                tabsContainer.appendChild(btn);
+            });
+
+            document.getElementById('active-student-name-display').innerText = student ? student.name : 'Estudiante';
+
+            const adv = (student && student.adverbs) ? student.adverbs : { always: 0, usually: 0, often: 0, sometimes: 0, rarely: 0, never: 0 };
+            ['always', 'usually', 'often', 'sometimes', 'rarely', 'never'].forEach(key => {
+                const el = document.getElementById(`adv-count-${key}`);
+                if (el) el.innerText = adv[key] || 0;
+            });
+
+            const c1 = student ? student.c1 : 0;
+            const c2 = student ? student.c2 : 0;
+            const c3 = student ? student.c3 : 0;
+
+            document.getElementById('badge-c1-score').innerText = `${c1} / 4 pts`;
+            document.getElementById('badge-c2-score').innerText = `${c2} / 4 pts`;
+            document.getElementById('badge-c3-score').innerText = `${c3} / 4 pts`;
+
+            highlightCriterionCards(1, c1, 'indigo');
+            highlightCriterionCards(2, c2, 'indigo');
+            highlightCriterionCards(3, c3, 'indigo');
+
+            document.getElementById('individual-notes-input').value = student ? (student.notes || '') : '';
+
+            const c4 = team.c4 || 0;
+            const c5 = team.c5 || 0;
+
+            document.getElementById('badge-c4-score').innerText = `${c4} / 4 pts`;
+            document.getElementById('badge-c5-score').innerText = `${c5} / 4 pts`;
+
+            highlightCriterionCards(4, c4, 'amber');
+            highlightCriterionCards(5, c5, 'amber');
+
+            document.getElementById('team-notes-input').value = team.teamNotes || '';
+        }
+
+        function highlightCriterionCards(cNum, selectedScore, accentColor) {
+            [1, 2, 3, 4].forEach(score => {
+                const card = document.getElementById(`c${cNum}-card-${score}`);
+                if (!card) return;
+                
+                if (score === selectedScore) {
+                    if (accentColor === 'indigo') {
+                        card.className = 'criterion-card p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 shadow-md space-y-1.5 relative ring-2 ring-indigo-200';
+                    } else {
+                        card.className = 'criterion-card p-3.5 rounded-2xl border-2 border-amber-500 bg-amber-50 shadow-md space-y-1.5 relative ring-2 ring-amber-200';
+                    }
+                } else {
+                    card.className = 'criterion-card p-3.5 rounded-2xl border border-slate-200 hover:border-slate-300 bg-white cursor-pointer space-y-1.5 relative opacity-90 hover:opacity-100';
+                }
+            });
+        }
+
+        // ACTIONABLE FINAL RESULTS DASHBOARD RENDERER
+        function renderFinalActionDashboard() {
+            const team = getActiveTeam();
+            const divisor = appState.metadata.divisor || 2;
+            const part2 = (parseInt(team.c4) || 0) + (parseInt(team.c5) || 0);
+
+            // Compute team stats
+            let sumGrades = 0;
+            let topStudent = null;
+            let topScore = -1;
+            let sumC1 = 0, sumC2 = 0, sumC3 = 0;
+            const advTotals = { always: 0, usually: 0, often: 0, sometimes: 0, rarely: 0, never: 0 };
+
+            team.students.forEach(s => {
+                const c1 = parseInt(s.c1) || 0;
+                const c2 = parseInt(s.c2) || 0;
+                const c3 = parseInt(s.c3) || 0;
+                const total = c1 + c2 + c3 + part2;
+                const grade = total / divisor;
+                sumGrades += grade;
+                sumC1 += c1; sumC2 += c2; sumC3 += c3;
+
+                if (total > topScore) {
+                    topScore = total;
+                    topStudent = s;
+                }
+                if (s.adverbs) {
+                    Object.keys(advTotals).forEach(k => advTotals[k] += (s.adverbs[k] || 0));
+                }
+            });
+
+            const count = team.students.length || 1;
+            const avgGrade = sumGrades / count;
+            document.getElementById('kpi-team-avg').innerText = avgGrade.toFixed(1);
+            document.getElementById('kpi-top-student').innerText = topStudent ? topStudent.name : '—';
+            document.getElementById('kpi-top-score').innerText = topStudent ? `${topScore} / 20 pts` : '0 / 20 pts';
+
+            // Weakest criterion analysis
+            const averages = [
+                { name: 'C1: Grammar & Adverbs', avg: sumC1 / count },
+                { name: 'C2: Vocabulary', avg: sumC2 / count },
+                { name: 'C3: Pronunciation', avg: sumC3 / count },
+                { name: 'C4: Visual Material', avg: parseInt(team.c4) || 0 },
+                { name: 'C5: Teamwork', avg: parseInt(team.c5) || 0 }
+            ];
+            averages.sort((a, b) => a.avg - b.avg);
+            document.getElementById('kpi-weakest-criterion').innerText = averages[0].name;
+            document.getElementById('kpi-weakest-desc').innerText = `Promedio: ${averages[0].avg.toFixed(1)} / 4.0 pts`;
+
+            // Adverb stats
+            const totalAdverbs = Object.values(advTotals).reduce((a, b) => a + b, 0);
+            const sortedAdvs = Object.entries(advTotals).sort((a, b) => b[1] - a[1]);
+            document.getElementById('kpi-total-adverbs').innerText = totalAdverbs;
+            document.getElementById('kpi-top-adverb').innerText = (sortedAdvs[0] && sortedAdvs[0][1] > 0) ? `Top: ${sortedAdvs[0][0]}` : 'Sin conteo';
+
+            // Render Actionable Student Boleta Cards
+            const grid = document.getElementById('actionable-student-cards-grid');
+            grid.innerHTML = '';
+
+            team.students.forEach(s => {
+                const c1 = parseInt(s.c1) || 0;
+                const c2 = parseInt(s.c2) || 0;
+                const c3 = parseInt(s.c3) || 0;
+                const part1 = c1 + c2 + c3;
+                const total = part1 + part2;
+                const grade = (total / divisor).toFixed(1);
+                const autoFeedback = buildAutoFeedbackSentence(s, team);
+
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white hover:shadow-md transition-all flex flex-col justify-between gap-3';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-extrabold text-sm text-slate-900">${escapeHtml(s.name)}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-black font-mono ${getGradeBadgeClass(parseFloat(grade))}">Nota: ${grade} (${total}/20)</span>
+                        </div>
+                        <p class="text-[11px] text-slate-600 mt-2 leading-relaxed bg-white p-2.5 rounded-xl border border-slate-200/80">
+                            ${escapeHtml(s.notes || autoFeedback)}
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-slate-200/70">
+                        <span class="text-[10px] font-bold text-slate-400">Part I: ${part1}/12 | Part II: ${part2}/8</span>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="copyStudentFeedback('${s.id}')" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold rounded-lg transition-colors">
+                                Copiar Boleta
+                            </button>
+                            <button onclick="shareStudentWhatsApp('${s.id}')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold rounded-lg transition-colors">
+                                WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function buildAutoFeedbackSentence(student, team) {
+            const c1 = parseInt(student.c1) || 0;
+            const c2 = parseInt(student.c2) || 0;
+            const c3 = parseInt(student.c3) || 0;
+            const usedAdvs = student.adverbs ? Object.entries(student.adverbs).filter(([_, c]) => c > 0).map(([w]) => w) : [];
+
+            let msg = `Desempeño CEFR A2: `;
+            if (c1 >= 3) msg += `Buen dominio de adverbios de frecuencia y Present Simple${usedAdvs.length ? ' (' + usedAdvs.join(', ') + ')' : ''}. `;
+            else msg += `Reforzar la posición de los adverbios de frecuencia (antes del verbo principal y después de 'to be'). `;
+
+            if (c2 >= 3) msg += `Vocabulario A2 adecuado al tema. `;
+            else msg += `Ampliar vocabulario básico del tema evitando palabras en español. `;
+
+            if (c3 >= 3) msg += `Pronunciación clara y buen contacto visual.`;
+            else msg += `Practicar pronunciación y reducir la lectura directa de las diapositivas.`;
+
+            return msg;
+        }
+
+        function autoFillIndividualComment() {
+            const team = getActiveTeam();
+            const student = getActiveStudent();
+            if (!student) return;
+            const generated = buildAutoFeedbackSentence(student, team);
+            student.notes = generated;
+            saveAppState();
+            renderApp();
+            showToast('Retroalimentación A2 generada automáticamente', 'success');
+        }
+
+        function shareStudentWhatsApp(studentId) {
+            const team = getActiveTeam();
+            const student = team.students.find(s => s.id === studentId);
+            if (!student) return;
+            const c1 = parseInt(student.c1) || 0;
+            const c2 = parseInt(student.c2) || 0;
+            const c3 = parseInt(student.c3) || 0;
+            const part2 = (parseInt(team.c4) || 0) + (parseInt(team.c5) || 0);
+            const total = c1 + c2 + c3 + part2;
+            const grade = (total / (appState.metadata.divisor || 2)).toFixed(1);
+
+            const text = `*Evaluación Oral CEFR A2 - ${student.name}*\nEquipo: ${team.name} (${team.topic})\n• C1 Grammar: ${c1}/4 | C2 Vocab: ${c2}/4 | C3 Delivery: ${c3}/4\n• Equipo (Part II): ${part2}/8\n• *Total: ${total}/20 pts | Calificación: ${grade}/10*\nComentarios: ${student.notes || buildAutoFeedbackSentence(student, team)}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        // PERSISTENT EVALUATION HISTORY LOG
+        function saveCurrentTeamToHistory() {
+            const team = getActiveTeam();
+            const divisor = appState.metadata.divisor || 2;
+            const part2 = (parseInt(team.c4) || 0) + (parseInt(team.c5) || 0);
+
+            const snapshot = {
+                recordId: 'hist_' + Date.now(),
+                savedAt: new Date().toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }),
+                className: appState.metadata.className,
+                teamName: team.name,
+                topic: team.topic,
+                part2Score: part2,
+                avgGrade: calculateTeamAverageGrade(team).toFixed(1),
+                students: team.students.map(s => {
+                    const p1 = (parseInt(s.c1) || 0) + (parseInt(s.c2) || 0) + (parseInt(s.c3) || 0);
+                    return {
+                        name: s.name,
+                        total: p1 + part2,
+                        grade: ((p1 + part2) / divisor).toFixed(1)
+                    };
+                })
+            };
+
+            appState.history.unshift(snapshot);
+            saveAppState();
+            renderEvaluationHistory();
+            showToast(`"${team.name}" guardado en el Historial Oficial`, 'success');
+        }
+
+        function renderEvaluationHistory() {
+            const container = document.getElementById('evaluation-history-container');
+            const badge = document.getElementById('history-count-badge');
+            const query = (document.getElementById('history-search-input')?.value || '').toLowerCase();
+
+            const list = (appState.history || []).filter(item => {
+                if (!query) return true;
+                const matchTeam = (item.teamName || '').toLowerCase().includes(query) || (item.topic || '').toLowerCase().includes(query);
+                const matchStudent = item.students.some(st => (st.name || '').toLowerCase().includes(query));
+                return matchTeam || matchStudent;
+            });
+
+            badge.innerText = appState.history.length;
+
+            if (!list.length) {
+                container.innerHTML = `<div class="p-4 text-center text-xs text-slate-400 bg-white rounded-xl border border-dashed border-slate-300">No hay evaluaciones archivadas aún. Haz clic en <strong>"Registrar en Historial Oficial"</strong> para guardar el resultado del equipo actual.</div>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            list.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'p-3 bg-white rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs';
+                const studentsSummary = item.students.map(st => `${escapeHtml(st.name)} (${st.grade})`).join(' · ');
+
+                row.innerHTML = `
+                    <div class="space-y-0.5 min-w-[200px]">
+                        <div class="font-extrabold text-slate-800">${escapeHtml(item.teamName)} <span class="font-normal text-slate-400">| ${escapeHtml(item.className)} • ${item.savedAt}</span></div>
+                        <div class="text-[11px] text-slate-600">${studentsSummary}</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-full font-mono font-black ${getGradeBadgeClass(parseFloat(item.avgGrade))}">Prom: ${item.avgGrade}</span>
+                        <button onclick="deleteHistoryItem('${item.recordId}')" class="text-slate-400 hover:text-rose-600 p-1" title="Eliminar registro">&times;</button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function deleteHistoryItem(recordId) {
+            appState.history = appState.history.filter(h => h.recordId !== recordId);
+            saveAppState();
+            renderEvaluationHistory();
+        }
+
+        function clearEvaluationHistory() {
+            if (!appState.history.length) return;
+            openConfirmModal('¿Limpiar Historial?', 'Se borrarán los registros archivados en el historial.', () => {
+                appState.history = [];
+                saveAppState();
+                renderEvaluationHistory();
+                showToast('Historial limpiado', 'info');
+            });
+        }
+
+        // TEAM & STUDENT MUTATIONS
+        function switchActiveTeam(teamId) {
+            appState.activeTeamId = teamId;
+            const team = getActiveTeam();
+            if (team.students.length > 0) {
+                appState.activeStudentId = team.students[0].id;
+            }
+            saveAppState();
+            renderApp();
+        }
+
+        function switchActiveStudent(studentId) {
+            appState.activeStudentId = studentId;
+            saveAppState();
+            renderRubricMatrix();
+            renderActiveTeamTracker();
+        }
+
+        function addNewTeam() {
+            const index = appState.teams.length + 1;
+            const newTeam = createDefaultTeam(index);
+            appState.teams.push(newTeam);
+            appState.activeTeamId = newTeam.id;
+            appState.activeStudentId = newTeam.students[0].id;
+            saveAppState();
+            renderApp();
+            showToast(`Equipo ${index} creado correctamente`, 'success');
+        }
+
+        function duplicateCurrentTeam() {
+            const team = getActiveTeam();
+            const newTeamId = 'team_' + Date.now();
+            const duplicated = JSON.parse(JSON.stringify(team));
+            duplicated.id = newTeamId;
+            duplicated.name = `${team.name} (Copia)`;
+            duplicated.students.forEach(s => s.id = 'std_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4));
+
+            appState.teams.push(duplicated);
+            appState.activeTeamId = newTeamId;
+            appState.activeStudentId = duplicated.students[0].id;
+            saveAppState();
+            renderApp();
+            showToast('Equipo duplicado correctamente', 'info');
+        }
+
+        function deleteCurrentTeam() {
+            if (appState.teams.length <= 1) {
+                showToast('Debe existir al menos un equipo en la sesión.', 'warning');
+                return;
+            }
+            openConfirmModal('¿Eliminar Equipo?', 'Esta acción borrará permanentemente las calificaciones de este equipo.', () => {
+                appState.teams = appState.teams.filter(t => t.id !== appState.activeTeamId);
+                appState.activeTeamId = appState.teams[0].id;
+                appState.activeStudentId = appState.teams[0].students[0].id;
+                saveAppState();
+                renderApp();
+                showToast('Equipo eliminado', 'info');
+            });
+        }
+
+        function addStudentToCurrentTeam() {
+            const team = getActiveTeam();
+            const newStd = {
+                id: 'std_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
+                name: `Student ${team.students.length + 1}`,
+                c1: 3, c2: 3, c3: 3, notes: '',
+                adverbs: { always: 0, usually: 0, often: 0, sometimes: 0, rarely: 0, never: 0 }
+            };
+            team.students.push(newStd);
+            appState.activeStudentId = newStd.id;
+            saveAppState();
+            renderApp();
+        }
+
+        function removeStudentFromCurrentTeam(studentId) {
+            const team = getActiveTeam();
+            if (team.students.length <= 1) {
+                showToast('El equipo debe tener al menos 1 estudiante.', 'warning');
+                return;
+            }
+            team.students = team.students.filter(s => s.id !== studentId);
+            if (appState.activeStudentId === studentId) {
+                appState.activeStudentId = team.students[0].id;
+            }
+            saveAppState();
+            renderApp();
+        }
+
+        function updateStudentName(studentId, newName) {
+            const team = getActiveTeam();
+            const student = team.students.find(s => s.id === studentId);
+            if (student) {
+                student.name = newName;
+                saveAppState();
+                renderRubricMatrix();
+                renderFinalActionDashboard();
+            }
+        }
+
+        function updateActiveTeamTopic(topic) {
+            const team = getActiveTeam();
+            team.topic = topic;
+            saveAppState();
+        }
+
+        function updateGlobalMetadata() {
+            appState.metadata.className = document.getElementById('global-class-name').value;
+            appState.metadata.date = document.getElementById('global-eval-date').value;
+            saveAppState();
+            renderApp();
+        }
+
+        function selectScore(cNum, score) {
+            const student = getActiveStudent();
+            if (!student) return;
+            student[`c${cNum}`] = score;
+            saveAppState();
+            renderApp();
+        }
+
+        function setStudentScoreDirect(studentId, field, value) {
+            const team = getActiveTeam();
+            const student = team.students.find(s => s.id === studentId);
+            if (student) {
+                student[field] = value;
+                saveAppState();
+                renderApp();
+            }
+        }
+
+        function selectTeamScore(cNum, score) {
+            const team = getActiveTeam();
+            team[`c${cNum}`] = score;
+            saveAppState();
+            renderApp();
+        }
+
+        function updateIndividualNotes(val) {
+            const student = getActiveStudent();
+            if (student) {
+                student.notes = val;
+                saveAppState();
+                renderFinalActionDashboard();
+            }
+        }
+
+        function updateTeamNotes(val) {
+            const team = getActiveTeam();
+            team.teamNotes = val;
+            saveAppState();
+        }
+
+        function incrementAdverb(advKey) {
+            const student = getActiveStudent();
+            if (!student) return;
+            if (!student.adverbs) {
+                student.adverbs = { always: 0, usually: 0, often: 0, sometimes: 0, rarely: 0, never: 0 };
+            }
+            student.adverbs[advKey] = (student.adverbs[advKey] || 0) + 1;
+            saveAppState();
+            
+            const el = document.getElementById(`adv-count-${advKey}`);
+            if (el) el.innerText = student.adverbs[advKey];
+            renderFinalActionDashboard();
+        }
+
+        function resetAdverbTracker() {
+            const student = getActiveStudent();
+            if (!student) return;
+            student.adverbs = { always: 0, usually: 0, often: 0, sometimes: 0, rarely: 0, never: 0 };
+            saveAppState();
+            renderRubricMatrix();
+            renderFinalActionDashboard();
+            showToast('Contadores de adverbios reiniciados', 'info');
+        }
+
+        function getGradeBadgeClass(grade) {
+            if (grade >= 9.0) return 'bg-emerald-100 text-emerald-800 border border-emerald-300';
+            if (grade >= 7.5) return 'bg-sky-100 text-sky-800 border border-sky-300';
+            if (grade >= 6.0) return 'bg-amber-100 text-amber-800 border border-amber-300';
+            return 'bg-rose-100 text-rose-800 border border-rose-300';
+        }
+
+        function calculateTeamAverageGrade(team) {
+            if (!team.students.length) return 0;
+            const teamPart2Score = (parseInt(team.c4) || 0) + (parseInt(team.c5) || 0);
+            const divisor = appState.metadata.divisor || 2;
+            const totalSum = team.students.reduce((acc, s) => {
+                const part1 = (parseInt(s.c1) || 0) + (parseInt(s.c2) || 0) + (parseInt(s.c3) || 0);
+                return acc + ((part1 + teamPart2Score) / divisor);
+            }, 0);
+            return totalSum / team.students.length;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // =========================================================================
+        // UNIVERSAL EXPORTS: SEPARATED EXCEL (.XLS), WORD (.DOC), CSV, NEW WINDOW PDF, SHARE LINK
+        // =========================================================================
+
+        // 1. FIXED EXCEL (.XLS) WITH SEPARATED CELLS, BORDERS & FORMATTING
+        function downloadExcelXLS() {
+            let tableRows = '';
+            appState.teams.forEach(team => {
+                const c4 = parseInt(team.c4) || 0;
+                const c5 = parseInt(team.c5) || 0;
+                const part2 = c4 + c5;
+                const divisor = appState.metadata.divisor || 2;
+
+                team.students.forEach(student => {
+                    const c1 = parseInt(student.c1) || 0;
+                    const c2 = parseInt(student.c2) || 0;
+                    const c3 = parseInt(student.c3) || 0;
+                    const part1 = c1 + c2 + c3;
+                    const total = part1 + part2;
+                    const grade = (total / divisor).toFixed(1);
+                    const advs = student.adverbs ? Object.entries(student.adverbs)
+                        .filter(([_, count]) => count > 0)
+                        .map(([w, c]) => `${w} (${c}x)`).join(', ') : 'Ninguno';
+
+                    tableRows += `
+                        <tr>
+                            <td style="border:1px solid #94a3b8; padding:6px;">${escapeHtml(appState.metadata.className)}</td>
+                            <td style="border:1px solid #94a3b8; padding:6px;">${escapeHtml(appState.metadata.date)}</td>
+                            <td style="border:1px solid #94a3b8; padding:6px; font-weight:bold;">${escapeHtml(team.name)}</td>
+                            <td style="border:1px solid #94a3b8; padding:6px;">${escapeHtml(team.topic)}</td>
+                            <td style="border:1px solid #94a3b8; padding:6px; font-weight:bold;">${escapeHtml(student.name)}</td>
+                            <td style="border:1px solid #94a3b8; padding:6px; text-align:center;">${c1}</td>
+                            <td style="border:1px solid #94a3b8; padding:6px; text-align:center;">${c2}</td>
+                            <td style="border:1px solid #94a3b8; padding:6px; text-align:center;">${c3}</td>
+                            <td style="border:1px solid #94a3b8; padding:6px; text-align:center; background:#eef2ff; font-weight:bold;">${part1}</td>
+                            <td style="border:1px solid #94a3b8; padding:6px; text-align:center;">${c4}</td>
+                            <td style="border:1px solid #94a3b8; padding:6px; text-align:center;">${c5}</td>
+                            <td style="border:1px solid #94a3b8; padding:6px; text-align:center; background:#fef3c7; font-weight:bold;">${part2}</td>
+                            <td style="border:1px solid #94a3b8; padding:6px; text-align:center; font-weight:bold;">${total}</td>
+                            <td style="border:1px solid #94a3b8; padding:6px; text-align:center; background:#dcfce7; font-weight:bold;">${grade}</td>
+                            <td style="border:1px solid #94a3b8; padding:6px;">${escapeHtml(advs)}</td>
+                            <td style="border:1px solid #94a3b8; padding:6px;">${escapeHtml(student.notes || '')}</td>
+                            <td style="border:1px solid #94a3b8; padding:6px;">${escapeHtml(team.teamNotes || '')}</td>
+                        </tr>
+                    `;
+                });
+            });
+
+            const excelHtml = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+                <head><meta charset="UTF-8"></head>
+                <body>
+                    <h2 style="font-family:Arial,sans-serif; color:#1e1b4b;">${escapeHtml(appState.metadata.title)}</h2>
+                    <p style="font-family:Arial,sans-serif; font-size:12px;">${escapeHtml(appState.metadata.subtitle)}</p>
+                    <table style="border-collapse:collapse; font-family:Arial,sans-serif; font-size:12px;">
+                        <thead>
+                            <tr style="background:#312e81; color:#ffffff; font-weight:bold;">
+                                <th style="border:1px solid #1e1b4b; padding:8px;">Grupo</th>
+                                <th style="border:1px solid #1e1b4b; padding:8px;">Fecha</th>
+                                <th style="border:1px solid #1e1b4b; padding:8px;">Equipo</th>
+                                <th style="border:1px solid #1e1b4b; padding:8px;">Tema</th>
+                                <th style="border:1px solid #1e1b4b; padding:8px;">Estudiante</th>
+                                <th style="border:1px solid #1e1b4b; padding:8px;">C1: Grammar (4)</th>
+                                <th style="border:1px solid #1e1b4b; padding:8px;">C2: Vocabulary (4)</th>
+                                <th style="border:1px solid #1e1b4b; padding:8px;">C3: Delivery (4)</th>
+                                <th style="border:1px solid #1e1b4b; padding:8px;">Part I Individual (/12)</th>
+                                <th style="border:1px solid #1e1b4b; padding:8px;">C4: Visuals (4)</th>
+                                <th style="border:1px solid #1e1b4b; padding:8px;">C5: Teamwork (4)</th>
+                                <th style="border:1px solid #1e1b4b; padding:8px;">Part II Team (/8)</th>
+                                <th style="border:1px solid #1e1b4b; padding:8px;">Total (/20)</th>
+                                <th style="border:1px solid #1e1b4b; padding:8px;">Calificación Final</th>
+                                <th style="border:1px solid #1e1b4b; padding:8px;">Adverbios Usados</th>
+                                <th style="border:1px solid #1e1b4b; padding:8px;">Notas Individuales</th>
+                                <th style="border:1px solid #1e1b4b; padding:8px;">Notas de Equipo</th>
+                            </tr>
+                        </thead>
+                        <tbody>${tableRows}</tbody>
+                    </table>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\uFEFF' + excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+            triggerDownload(blob, `Rubrica_A2_${appState.metadata.className.replace(/\s+/g, '_')}_${appState.metadata.date}.xls`);
+            showToast('Excel (.xls) descargado con casillas separadas', 'success');
+        }
+
+        // 2. FIXED CSV WITH EXCEL SEPARATOR DIRECTIVE (sep=;) SO CELLS NEVER MERGE
+        function exportToCSV() {
+            let csvContent = "\uFEFFsep=;\n";
+            const headers = [
+                "Grupo", "Fecha", "Equipo", "Tema Exposicion", "Estudiante",
+                "C1 Grammar (4)", "C2 Vocabulario (4)", "C3 Oral Delivery (4)", "Part I Total (12)",
+                "C4 Visual Material (4)", "C5 Teamwork (4)", "Part II Team Total (8)",
+                "Puntaje Final (20)", "Calificacion Final", "Adverbios Registrados", "Notas Alumno", "Notas Equipo"
+            ];
+            csvContent += headers.join(";") + "\n";
+
+            appState.teams.forEach(team => {
+                const c4 = parseInt(team.c4) || 0;
+                const c5 = parseInt(team.c5) || 0;
+                const part2 = c4 + c5;
+                const divisor = appState.metadata.divisor || 2;
+
+                team.students.forEach(student => {
+                    const c1 = parseInt(student.c1) || 0;
+                    const c2 = parseInt(student.c2) || 0;
+                    const c3 = parseInt(student.c3) || 0;
+                    const part1 = c1 + c2 + c3;
+                    const total = part1 + part2;
+                    const grade = (total / divisor).toFixed(1);
+
+                    const advs = student.adverbs ? Object.entries(student.adverbs)
+                        .filter(([_, count]) => count > 0)
+                        .map(([w, c]) => `${w}:${c}`).join(', ') : '';
+
+                    const row = [
+                        `"${appState.metadata.className.replace(/"/g, '""')}"`,
+                        `"${appState.metadata.date}"`,
+                        `"${(team.name || '').replace(/"/g, '""')}"`,
+                        `"${(team.topic || '').replace(/"/g, '""')}"`,
+                        `"${(student.name || '').replace(/"/g, '""')}"`,
+                        c1, c2, c3, part1, c4, c5, part2, total, grade,
+                        `"${advs.replace(/"/g, '""')}"`,
+                        `"${(student.notes || '').replace(/"/g, '""')}"`,
+                        `"${(team.teamNotes || '').replace(/"/g, '""')}"`
+                    ];
+                    csvContent += row.join(";") + "\n";
+                });
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            triggerDownload(blob, `Evaluaciones_A2_${appState.metadata.className.replace(/\s+/g, '_')}_${appState.metadata.date}.csv`);
+            showToast('CSV descargado con columnas separadas para Excel', 'success');
+        }
+
+        // 3. UNIVERSAL WORD DOCUMENT (.DOC) WITHOUT PERMISSIONS
+        function downloadWordDOC() {
+            const docHtml = buildStandaloneReportHTML(false);
+            const wordContent = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>Rúbrica CEFR A2</title></head>
+                <body>${docHtml}</body>
+                </html>
+            `;
+            const blob = new Blob(['\uFEFF' + wordContent], { type: 'application/msword;charset=utf-8' });
+            triggerDownload(blob, `Rubrica_Oral_A2_${appState.metadata.className.replace(/\s+/g, '_')}.doc`);
+            showToast('Documento Word (.doc) descargado y listo para abrir en cualquier editor', 'success');
+        }
+
+        // 4. OPEN IN NEW WINDOW / PRINT / SAVE AS PDF
+        function openNewWindowRubricReport() {
+            const win = window.open('', '_blank');
+            if (!win) {
+                showToast('Permite las ventanas emergentes en tu navegador para abrir la vista previa.', 'warning');
+                return;
+            }
+            const fullHtml = buildStandaloneReportHTML(true);
+            win.document.open();
+            win.document.write(fullHtml);
+            win.document.close();
+        }
+
+        function buildStandaloneReportHTML(includeToolbar) {
+            let teamsBlocks = '';
+            appState.teams.forEach(team => {
+                const c4 = parseInt(team.c4) || 0;
+                const c5 = parseInt(team.c5) || 0;
+                const part2 = c4 + c5;
+                const divisor = appState.metadata.divisor || 2;
+
+                let studentRows = '';
+                team.students.forEach((s, idx) => {
+                    const c1 = parseInt(s.c1) || 0;
+                    const c2 = parseInt(s.c2) || 0;
+                    const c3 = parseInt(s.c3) || 0;
+                    const part1 = c1 + c2 + c3;
+                    const total = part1 + part2;
+                    const grade = (total / divisor).toFixed(1);
+                    studentRows += `
+                        <tr>
+                            <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;">${idx + 1}</td>
+                            <td style="border:1px solid #cbd5e1; padding:6px; font-weight:bold;">${escapeHtml(s.name)}</td>
+                            <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;">${c1}/4</td>
+                            <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;">${c2}/4</td>
+                            <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;">${c3}/4</td>
+                            <td style="border:1px solid #cbd5e1; padding:6px; text-align:center; background:#f1f5f9;"><strong>${part1}/12</strong></td>
+                            <td style="border:1px solid #cbd5e1; padding:6px; text-align:center; background:#fef3c7;"><strong>${part2}/8</strong></td>
+                            <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;"><strong>${total}/20</strong></td>
+                            <td style="border:1px solid #cbd5e1; padding:6px; text-align:center; background:#dcfce7;"><strong>${grade}</strong></td>
+                        </tr>
+                    `;
+                });
+
+                teamsBlocks += `
+                    <div style="margin-bottom:24px; border:1px solid #cbd5e1; border-radius:8px; padding:14px;">
+                        <h3 style="margin:0 0 6px 0; color:#1e1b4b;">${escapeHtml(team.name)} — ${escapeHtml(team.topic)}</h3>
+                        <p style="margin:0 0 10px 0; font-size:12px; color:#475569;">Part II Shared Score: C4 Visual Material (${c4}/4) + C5 Teamwork (${c5}/4) = <strong>${part2}/8 pts</strong></p>
+                        <table style="width:100%; border-collapse:collapse; font-size:12px;">
+                            <thead>
+                                <tr style="background:#312e81; color:#ffffff;">
+                                    <th style="border:1px solid #312e81; padding:6px;">#</th>
+                                    <th style="border:1px solid #312e81; padding:6px; text-align:left;">Student Name</th>
+                                    <th style="border:1px solid #312e81; padding:6px;">C1 Gram</th>
+                                    <th style="border:1px solid #312e81; padding:6px;">C2 Vocab</th>
+                                    <th style="border:1px solid #312e81; padding:6px;">C3 Deliv</th>
+                                    <th style="border:1px solid #312e81; padding:6px;">Part I</th>
+                                    <th style="border:1px solid #312e81; padding:6px;">+ Part II</th>
+                                    <th style="border:1px solid #312e81; padding:6px;">Final</th>
+                                    <th style="border:1px solid #312e81; padding:6px;">Grade</th>
+                                </tr>
+                            </thead>
+                            <tbody>${studentRows}</tbody>
+                        </table>
+                        ${team.teamNotes ? `<p style="margin-top:8px; font-size:12px;"><strong>Notas del Equipo:</strong> ${escapeHtml(team.teamNotes)}</p>` : ''}
+                    </div>
+                `;
+            });
+
+            return `
+                <!DOCTYPE html>
+                <html lang="es">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>${escapeHtml(appState.metadata.title)}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; color: #1e293b; max-width: 960px; margin: 20px auto; padding: 0 16px; }
+                        .toolbar { background: #312e81; color: white; padding: 12px 18px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+                        .btn { background: #10b981; color: white; border: none; padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+                        @media print { .toolbar { display: none !important; } }
+                    </style>
+                </head>
+                <body>
+                    ${includeToolbar ? `
+                        <div class="toolbar">
+                            <span><strong>Vista Previa Universal</strong> — Lista para Imprimir o Guardar como PDF</span>
+                            <button class="btn" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+                        </div>
+                    ` : ''}
+                    <h1 style="margin-bottom:4px; color:#1e1b4b;">${escapeHtml(appState.metadata.title)}</h1>
+                    <p style="margin-top:0; color:#475569; font-size:13px;">${escapeHtml(appState.metadata.subtitle)}</p>
+                    <p style="font-size:13px;"><strong>Grupo:</strong> ${escapeHtml(appState.metadata.className)} &nbsp;|&nbsp; <strong>Fecha:</strong> ${escapeHtml(appState.metadata.date)}</p>
+                    <hr style="border:none; border-top:1px solid #cbd5e1; margin:16px 0;">
+                    ${teamsBlocks}
+                    <h3 style="color:#1e1b4b; margin-top:24px;">Analytic Rubric Reference (CEFR Level A2)</h3>
+                    <table style="width:100%; border-collapse:collapse; font-size:11px;">
+                        <thead>
+                            <tr style="background:#f1f5f9;">
+                                <th style="border:1px solid #cbd5e1; padding:6px;">Criteria</th>
+                                <th style="border:1px solid #cbd5e1; padding:6px;">Excellent (4 pts)</th>
+                                <th style="border:1px solid #cbd5e1; padding:6px;">Good (3 pts)</th>
+                                <th style="border:1px solid #cbd5e1; padding:6px;">Regular (2 pts)</th>
+                                <th style="border:1px solid #cbd5e1; padding:6px;">Needs Impr. (1 pt)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td style="border:1px solid #cbd5e1; padding:6px;"><strong>1. Grammar & Frequency Adverbs</strong></td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c1[4]}</td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c1[3]}</td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c1[2]}</td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c1[1]}</td></tr>
+                            <tr><td style="border:1px solid #cbd5e1; padding:6px;"><strong>2. Vocabulary & Content</strong></td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c2[4]}</td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c2[3]}</td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c2[2]}</td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c2[1]}</td></tr>
+                            <tr><td style="border:1px solid #cbd5e1; padding:6px;"><strong>3. Pronunciation & Oral Delivery</strong></td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c3[4]}</td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c3[3]}</td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c3[2]}</td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c3[1]}</td></tr>
+                            <tr><td style="border:1px solid #cbd5e1; padding:6px;"><strong>4. Visual Material (Team)</strong></td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c4[4]}</td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c4[3]}</td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c4[2]}</td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c4[1]}</td></tr>
+                            <tr><td style="border:1px solid #cbd5e1; padding:6px;"><strong>5. Teamwork & Organization (Team)</strong></td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c5[4]}</td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c5[3]}</td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c5[2]}</td><td style="border:1px solid #cbd5e1; padding:6px;">${DEFAULT_DESCRIPTORS.c5[1]}</td></tr>
+                        </tbody>
+                    </table>
+                </body>
+                </html>
+            `;
+        }
+
+        // 5. SELF-CONTAINED SHAREABLE LINK (NO PERMISSIONS OR LOGIN NEEDED)
+        function copyShareableLink() {
+            try {
+                const payload = JSON.stringify({
+                    metadata: appState.metadata,
+                    activeTeamId: appState.activeTeamId,
+                    activeStudentId: appState.activeStudentId,
+                    teams: appState.teams
+                });
+                const encoded = btoa(unescape(encodeURIComponent(payload)));
+                const baseUrl = window.location.href.split('#')[0];
+                const shareUrl = `${baseUrl}#data=${encoded}`;
+
+                copyTextSafe(shareUrl);
+                showToast('Enlace directo copiado (abre sin permisos en cualquier dispositivo)', 'success');
+            } catch (e) {
+                showToast('No se pudo generar el enlace compartido', 'warning');
+            }
+        }
+
+        function triggerDownload(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", filename);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function copyTextSafe(text) {
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+        }
+
+        function copyStudentFeedback(studentId) {
+            const team = getActiveTeam();
+            const student = team.students.find(s => s.id === studentId);
+            if (!student) return;
+
+            const c1 = parseInt(student.c1) || 0;
+            const c2 = parseInt(student.c2) || 0;
+            const c3 = parseInt(student.c3) || 0;
+            const c4 = parseInt(team.c4) || 0;
+            const c5 = parseInt(team.c5) || 0;
+            const part1 = c1 + c2 + c3;
+            const part2 = c4 + c5;
+            const total = part1 + part2;
+            const divisor = appState.metadata.divisor || 2;
+            const grade = (total / divisor).toFixed(1);
+
+            const advList = student.adverbs ? Object.entries(student.adverbs)
+                .filter(([_, count]) => count > 0)
+                .map(([word, count]) => `${word} (${count}x)`).join(', ') : 'Ninguno registrado';
+
+            const report = `===================================================
+ORAL EVALUATION REPORT: ${student.name.toUpperCase()}
+===================================================
+Group: ${appState.metadata.className} | Date: ${appState.metadata.date}
+Team / Topic: ${team.topic || team.name}
+
+DESGLOSE DE PUNTAJE:
+• C1 Grammar & Frequency Adverbs: ${c1}/4 pts
+• C2 Vocabulary & Content: ${c2}/4 pts
+• C3 Pronunciation & Oral Delivery: ${c3}/4 pts
+• Part I Individual Total: ${part1} / 12 pts
+• Part II Shared Team Total: ${part2} / 8 pts (Visuals: ${c4}/4, Teamwork: ${c5}/4)
+
+RESUMEN FINAL:
+- Puntaje Total: ${total} / 20 pts
+- Calificación Final: ${grade} / 10
+- Adverbios de Frecuencia Usados: ${advList || 'Ninguno registrado'}
+- Retroalimentación: ${student.notes || buildAutoFeedbackSentence(student, team)}
+===================================================`;
+
+            copyTextSafe(report);
+            showToast(`Boleta de ${student.name} copiada al portapapeles`, 'success');
+        }
+
+        // TIMER LOGIC
+        let timerSeconds = 300;
+        let timerInitial = 300;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        function initTimer() { updateTimerDisplay(); }
+        function toggleTimer() { isTimerRunning ? pauseTimer() : startTimer(); }
+
+        function startTimer() {
+            if (timerSeconds <= 0) return;
+            isTimerRunning = true;
+            document.getElementById('timer-btn-text').innerText = 'Pausar';
+            document.getElementById('timer-badge').innerText = 'En vivo';
+            document.getElementById('timer-badge').className = 'px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-emerald-700 uppercase animate-pulse';
+
+            timerInterval = setInterval(() => {
+                timerSeconds--;
+                updateTimerDisplay();
+                if (timerSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    isTimerRunning = false;
+                    document.getElementById('timer-btn-text').innerText = 'Iniciar';
+                    document.getElementById('timer-badge').innerText = '¡Tiempo!';
+                    document.getElementById('timer-badge').className = 'px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-rose-100 text-rose-700 uppercase animate-bounce';
+                    playTimerBeep();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            document.getElementById('timer-btn-text').innerText = 'Continuar';
+            document.getElementById('timer-badge').innerText = 'Pausado';
+            document.getElementById('timer-badge').className = 'px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-700 uppercase';
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timerSeconds = timerInitial;
+            document.getElementById('timer-btn-text').innerText = 'Iniciar';
+            document.getElementById('timer-badge').innerText = 'Listo';
+            document.getElementById('timer-badge').className = 'px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-slate-100 text-slate-600 uppercase';
+            updateTimerDisplay();
+        }
+
+        function setTimerPreset(seconds) {
+            timerInitial = seconds;
+            resetTimer();
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60);
+            const secs = timerSeconds % 60;
+            document.getElementById('timer-display').innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            const pct = (timerSeconds / timerInitial) * 100;
+            const bar = document.getElementById('timer-progress-bar');
+            if (bar) {
+                bar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+                if (pct < 20) bar.className = 'absolute bottom-0 left-0 h-1.5 bg-rose-500 transition-all duration-300';
+                else if (pct < 50) bar.className = 'absolute bottom-0 left-0 h-1.5 bg-amber-400 transition-all duration-300';
+                else bar.className = 'absolute bottom-0 left-0 h-1.5 bg-gradient-to-r from-emerald-400 to-sky-400 transition-all duration-300';
+            }
+        }
+
+        function playTimerBeep() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.6);
+                gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.6);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.6);
+            } catch (e) {}
+        }
+
+        // MODALS
+        function openExportHubModal() {
+            document.getElementById('export-hub-modal').classList.remove('hidden');
+        }
+        function closeExportHubModal() {
+            document.getElementById('export-hub-modal').classList.add('hidden');
+        }
+
+        function openCustomizeModal() {
+            document.getElementById('custom-title-input').value = appState.metadata.title;
+            document.getElementById('custom-subtitle-input').value = appState.metadata.subtitle;
+            document.getElementById('custom-divisor-input').value = appState.metadata.divisor || 2;
+            document.getElementById('customize-modal').classList.remove('hidden');
+        }
+
+        function closeCustomizeModal() {
+            document.getElementById('customize-modal').classList.add('hidden');
+        }
+
+        function saveCustomSettings() {
+            appState.metadata.title = document.getElementById('custom-title-input').value;
+            appState.metadata.subtitle = document.getElementById('custom-subtitle-input').value;
+            appState.metadata.divisor = parseFloat(document.getElementById('custom-divisor-input').value) || 2;
+            saveAppState();
+            renderApp();
+            closeCustomizeModal();
+            showToast('Configuración actualizada', 'success');
+        }
+
+        let confirmActionCallback = null;
+        function openConfirmModal(title, msg, onConfirm) {
+            document.getElementById('confirm-modal-title').innerText = title;
+            document.getElementById('confirm-modal-msg').innerText = msg;
+            confirmActionCallback = onConfirm;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal(accepted) {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            if (accepted && confirmActionCallback) confirmActionCallback();
+            confirmActionCallback = null;
+        }
+
+        function requestResetAll() {
+            openConfirmModal(
+                '¿Reiniciar todos los datos?',
+                'Esta acción eliminará todos los equipos, alumnos y notas guardadas.',
+                () => {
+                    localStorage.removeItem(STORAGE_KEY);
+                    const team1 = createDefaultTeam(1);
+                    appState = {
+                        metadata: {
+                            className: '2°B Secondary – Morning',
+                            date: new Date().toISOString().split('T')[0],
+                            title: 'Analytic Rubric: Oral Group Project (CEFR Level A2 – Teens)',
+                            subtitle: 'Target Grammar: Frequency Adverbs (always, usually, often, sometimes, rarely, never) & Present Simple',
+                            divisor: 2
+                        },
+                        activeTeamId: team1.id,
+                        activeStudentId: team1.students[0].id,
+                        teams: [team1],
+                        history: []
+                    };
+                    saveAppState();
+                    renderApp();
+                    showToast('Datos reiniciados correctamente', 'info');
+                }
+            );
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            let bgClass = 'bg-indigo-950 text-white border-indigo-800';
+            if (type === 'success') bgClass = 'bg-emerald-900 text-emerald-50 border-emerald-700';
+            if (type === 'warning') bgClass = 'bg-amber-900 text-amber-50 border-amber-700';
+
+            toast.className = `px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold flex items-center space-x-2 transition-all transform translate-y-2 opacity-0 pointer-events-auto ${bgClass}`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => toast.classList.remove('translate-y-2', 'opacity-0'), 10);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
